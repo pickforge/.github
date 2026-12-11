@@ -1,0 +1,44 @@
+name: Dependency gate
+description: >-
+  Scan every lockfile with OSV-Scanner. High and critical advisories (CVSS 7.0
+  or more) and malicious packages fail the step. Lower severities show in the
+  job summary. Exceptions live in osv-scanner.toml with a reason and an
+  ignoreUntil date at most 90 days ahead.
+
+runs:
+  using: composite
+  steps:
+    - name: Install OSV-Scanner
+      shell: bash
+      env:
+        OSV_SCANNER_VERSION: v2.7.1
+        OSV_SCANNER_SHA256: fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8
+      run: |
+        curl -fsSL -o "$RUNNER_TEMP/osv-scanner" \
+          "https://github.com/google/osv-scanner/releases/download/${OSV_SCANNER_VERSION}/osv-scanner_linux_amd64"
+        echo "${OSV_SCANNER_SHA256}  $RUNNER_TEMP/osv-scanner" | sha256sum --check --strict
+        chmod +x "$RUNNER_TEMP/osv-scanner"
+
+    - name: Scan lockfiles
+      shell: bash
+      run: |
+        # Always pass one root config. It overrides any nested osv-scanner.toml,
+        # which the policy step does not validate.
+        config=osv-scanner.toml
+        if [ ! -f "$config" ]; then config="$RUNNER_TEMP/osv-empty.toml"; : > "$config"; fi
+        args=(scan source --recursive --format json --output "$RUNNER_TEMP/osv.json" --config "$config")
+        set +e
+        "$RUNNER_TEMP/osv-scanner" "${args[@]}" .
+        code=$?
+        set -e
+        # 0: clean, 1: findings (judged by the next step), 128: no lockfiles.
+        case "$code" in
+          0|1) ;;
+          128) echo '{"results": []}' > "$RUNNER_TEMP/osv.json"
+               echo "::notice::No lockfiles found." ;;
+          *) echo "::error::OSV-Scanner failed with exit code $code."; exit "$code" ;;
+        esac
+
+    - name: Apply policy
+      shell: bash
+      run: python3 "$GITHUB_ACTION_PATH/policy.py" "$RUNNER_TEMP/osv.json"
