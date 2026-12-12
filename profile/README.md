@@ -1,23 +1,47 @@
-<a href="https://pickforge.dev">
-  <img src="./pickforge-studio-og.png" alt="Pickforge Studio. Local-first instruments for developers who ship." width="100%">
-</a>
+<p align="center">
+  <a href="https://pickforge.dev">
+    <img src="./pickforge-studio-og.png" alt="Pickforge Studio — Your machine does the work." width="100%">
+  </a>
+</p>
 
-Local-first. Open source. Built for people who ship.
+Local-first, open-source tools for coding agents and dictation.
 
-### Wire your coding agent into Flutter.
+### [Pickforge Brontes](https://github.com/pickforge/brontes)
 
-[Pickforge](https://github.com/pickforge/pickforge) connects Claude Code, Codex, and Pi to Flutter, with a Linux lab for running and testing real apps.
+**Agents run and test your Flutter app.** Wires Claude Code, Codex, and Pi into Flutter, then runs desktop and Android sessions in an isolated Linux lab. Screenshots, logs, and actions land in a run directory with a manifest.
 
-Run isolated desktop sessions, automate Android emulators, and inspect what happened through screenshots, logs, and recorded evidence.
+```sh
+curl -fsSL https://pickforge.dev/install.sh | sh
+```
 
-CLI + MCP server. Flutter first. Formerly PickLab.
+[Docs & downloads](https://pickforge.dev/brontes) · [Source](https://github.com/pickforge/brontes)
 
-[Get started](https://pickforge.dev/pickforge) · [Source](https://github.com/pickforge/pickforge)
+### [Pickforge Talanton](https://github.com/pickforge/talanton)
 
-### Also from the workshop
+**Check complexity in changed functions.** Single local binary with 15 built-in tree-sitter grammars and hooks for seven coding-agent harnesses. Blocks the agent's stop while a changed function is over the limits.
 
-[PickCheck](https://github.com/pickforge/pickcheck) checks function complexity inside your coding agent’s workflow, before complicated code becomes your maintenance problem.
+```sh
+curl -fsSL https://pickforge.dev/talanton/install.sh | sh
+```
+
+[Docs & downloads](https://pickforge.dev/talanton) · [Source](https://github.com/pickforge/talanton)
+
+### [Pickforge Lalia](https://github.com/pickforge/lalia)
+
+**Speak. It types.** Local-first voice dictation for Linux (Wayland) and Android. Whisper transcribes on your own GPU, audio never leaves your machine, and a built-in MCP server keeps your dictionary in sync with coding agents.
+
+```sh
+curl -fsSL https://pickforge.dev/lalia/install.sh | sh
+```
+
+[Docs & downloads](https://pickforge.dev/lalia) · [Source](https://github.com/pickforge/lalia)
 
 ---
 
-[pickforge.dev](https://pickforge.dev) · [@pickforgedotdev](https://x.com/pickforgedotdev)
+[pickforge.dev](https://pickforge.dev) · [Downloads](https://pickforge.dev/download) · [@pickforgedotdev](https://x.com/pickforgedotdev)
+
+<p align="center">
+  <a href="https://pickforge.dev">
+    <img src="./colophon-footer.svg" alt="Pickforge Studio" width="100%">
+  </a>
+</p>
